@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENG112 - Luy?n S?p X?p C‚u (IELTS Gap-Filling)</title>
+  <title>ENG112 - Luy?n S?p X?p C√¢u (IELTS Gap-Filling)</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -514,7 +514,7 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>ENG112 ó Luy?n S?p X?p C‚u (Gap-Filling)</h1>
+          <h1>ENG112 ‚Äî Luy?n S?p X?p C√¢u (Gap-Filling)</h1>
           <div class="subtitle" id="set-subtitle">Set A: The case in South Africa</div>
         </div>
         <div class="tabs">
@@ -525,13 +525,13 @@
 
       <div class="toolbar">
         <div class="stats">
-          <span class="badge ok">–˙ng: <span id="score-text">0</span> / 8</span>
+          <span class="badge ok">√ê√∫ng: <span id="score-text">0</span> / 8</span>
           <span class="badge err">Sai: <span id="wrong-text">0</span></span>
         </div>
         <div class="actions">
-          <button class="btn" id="btn-shuffle">X·o tr?n c‚u</button>
-          <button class="btn" id="btn-reset">L‡m l?i</button>
-          <button class="btn btn-primary" id="btn-reveal">Xem d·p ·n</button>
+          <button class="btn" id="btn-shuffle">X√°o tr?n c√¢u</button>
+          <button class="btn" id="btn-reset">L√†m l?i</button>
+          <button class="btn btn-primary" id="btn-reveal">Xem d√°p √°n</button>
         </div>
       </div>
 
@@ -541,10 +541,10 @@
     </header>
 
     <div class="hint-bar">
-      <strong>C·ch choi (3 c·ch):</strong>
-      (1) <b>KÈo n?i tr?c ti?p</b> t? ch?m trÚn ? c?t Bu?c sang ch?m trÚn ? c?t C‚u (ho?c ngu?c l?i) ï
-      (2) <b>B?m ch?n</b> Ù Bu?c r?i b?m ch?n C‚u tuong ?ng ï
-      (3) <b>KÈo th?</b> th? c‚u tr?c ti?p v‡o Ù tr?ng.
+      <strong>C√°ch choi (3 c√°ch):</strong>
+      (1) <b>K√©o n?i tr?c ti?p</b> t? ch?m tr√≤n ? c?t Bu?c sang ch?m tr√≤n ? c?t C√¢u (ho?c ngu?c l?i) ‚Ä¢
+      (2) <b>B?m ch?n</b> √¥ Bu?c r?i b?m ch?n C√¢u tuong ?ng ‚Ä¢
+      (3) <b>K√©o th?</b> th? c√¢u tr?c ti?p v√†o √¥ tr?ng.
     </div>
 
     <div class="board-wrapper" id="board">
@@ -555,12 +555,12 @@
       </div>
 
       <div class="column" id="cards-col">
-        <div class="col-title">C·c c‚u c?n s?p x?p (A ? H)</div>
+        <div class="col-title">C√°c c√¢u c?n s?p x?p (A ? H)</div>
       </div>
     </div>
 
     <div class="result-box" id="result-box">
-      <h2>? Ho‡n th‡nh xu?t s?c 8/8!</h2>
+      <h2>? Ho√†n th√†nh xu?t s?c 8/8!</h2>
       <div class="result-order" id="result-order"></div>
       <div class="story-paragraph" id="story-paragraph"></div>
     </div>
@@ -669,7 +669,7 @@
     function renderBoard() {
       const data = SETS[currentSetKey];
       slotsCol.innerHTML = `<div class="col-title">Th? t? do?n van (Bu?c 1 ? 8)</div>`;
-      cardsCol.innerHTML = `<div class="col-title">C·c c‚u c?n s?p x?p (A ? H)</div>`;
+      cardsCol.innerHTML = `<div class="col-title">C√°c c√¢u c?n s?p x?p (A ? H)</div>`;
 
       // Render 8 slots
       for (let i = 0; i < 8; i++) {
@@ -686,11 +686,11 @@
             ${
               matchedLetter
                 ? `<strong>${matchedLetter}.</strong> ${data.sentences[matchedLetter]}`
-                : `<span class="placeholder">KÈo c‚u th? v‡o d‚y ho?c n?i d‚y...</span>`
+                : `<span class="placeholder">K√©o c√¢u th? v√†o d√¢y ho?c n?i d√¢y...</span>`
             }
           </div>
           <div class="status-icon ${matchedLetter ? "show ok" : ""}">${matchedLetter ? "?" : ""}</div>
-          <div class="dot" data-dot-type="slot" data-dot-key="${i}" title="KÈo d? n?i"></div>
+          <div class="dot" data-dot-type="slot" data-dot-key="${i}" title="K√©o d? n?i"></div>
         `;
 
         // Click selection
@@ -736,7 +736,7 @@
         if (selectedCard === letter && !used) card.classList.add("selected");
 
         card.innerHTML = `
-          <div class="dot" data-dot-type="card" data-dot-key="${letter}" title="KÈo d? n?i"></div>
+          <div class="dot" data-dot-type="card" data-dot-key="${letter}" title="K√©o d? n?i"></div>
           <div class="letter-tag">${letter}</div>
           <div class="card-body">${data.sentences[letter]}</div>
           <div class="status-icon ${used ? "show ok" : ""}">${used ? "?" : ""}</div>
@@ -794,13 +794,13 @@
         solved[slotIndex] = letter;
         tempWrongWire = null;
         clearTimeout(wrongTimer);
-        showToast(`? ChÌnh x·c! Bu?c ${slotIndex + 1} l‡ c‚u ${letter}`, "ok");
+        showToast(`? Ch√≠nh x√°c! Bu?c ${slotIndex + 1} l√† c√¢u ${letter}`, "ok");
         renderBoard();
         checkComplete();
       } else {
         wrongCount++;
         updateStats();
-        showToast(`? Chua d˙ng! C‚u ${letter} khÙng ph?i Bu?c ${slotIndex + 1}`, "err");
+        showToast(`? Chua d√∫ng! C√¢u ${letter} kh√¥ng ph?i Bu?c ${slotIndex + 1}`, "err");
 
         const slotEl = slotsCol.querySelector(`[data-slot="${slotIndex}"]`);
         const cardEl = cardsCol.querySelector(`[data-card="${letter}"]`);
@@ -996,7 +996,7 @@
       });
       renderBoard();
       checkComplete();
-      showToast("–„ hi?n th? to‡n b? d·p ·n!", "ok");
+      showToast("√ê√£ hi?n th? to√†n b? d√°p √°n!", "ok");
     });
 
     // Init
