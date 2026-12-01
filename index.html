@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ENG112 - Luy?n S?p X?p Câu (IELTS Gap-Filling)</title>
+  <title>ENG112 - Luyện Sắp Xếp Câu (IELTS Gap-Filling)</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -514,7 +514,7 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>ENG112 — Luy?n S?p X?p Câu (Gap-Filling)</h1>
+          <h1>ENG112 — Luyện Sắp Xếp Câu (Gap-Filling)</h1>
           <div class="subtitle" id="set-subtitle">Set A: The case in South Africa</div>
         </div>
         <div class="tabs">
@@ -525,13 +525,13 @@
 
       <div class="toolbar">
         <div class="stats">
-          <span class="badge ok">Ðúng: <span id="score-text">0</span> / 8</span>
+          <span class="badge ok">Đúng: <span id="score-text">0</span> / 8</span>
           <span class="badge err">Sai: <span id="wrong-text">0</span></span>
         </div>
         <div class="actions">
-          <button class="btn" id="btn-shuffle">Xáo tr?n câu</button>
-          <button class="btn" id="btn-reset">Làm l?i</button>
-          <button class="btn btn-primary" id="btn-reveal">Xem dáp án</button>
+          <button class="btn" id="btn-shuffle">Xáo trộn câu</button>
+          <button class="btn" id="btn-reset">Làm lại</button>
+          <button class="btn btn-primary" id="btn-reveal">Xem đáp án</button>
         </div>
       </div>
 
@@ -541,26 +541,26 @@
     </header>
 
     <div class="hint-bar">
-      <strong>Cách choi (3 cách):</strong>
-      (1) <b>Kéo n?i tr?c ti?p</b> t? ch?m tròn ? c?t Bu?c sang ch?m tròn ? c?t Câu (ho?c ngu?c l?i) •
-      (2) <b>B?m ch?n</b> ô Bu?c r?i b?m ch?n Câu tuong ?ng •
-      (3) <b>Kéo th?</b> th? câu tr?c ti?p vào ô tr?ng.
+      <strong>Cách chơi (3 cách):</strong>
+      (1) <b>Kéo nối trực tiếp</b> từ chấm tròn ở cột Bước sang chấm tròn ở cột Câu (hoặc ngược lại) •
+      (2) <b>Bấm chọn</b> ô Bước rồi bấm chọn Câu tương ứng •
+      (3) <b>Kéo thả</b> thẻ câu trực tiếp vào ô trống.
     </div>
 
     <div class="board-wrapper" id="board">
       <svg id="wire-layer"></svg>
 
       <div class="column" id="slots-col">
-        <div class="col-title">Th? t? do?n van (Bu?c 1 ? 8)</div>
+        <div class="col-title">Thứ tự đoạn văn (Bước 1 → 8)</div>
       </div>
 
       <div class="column" id="cards-col">
-        <div class="col-title">Các câu c?n s?p x?p (A ? H)</div>
+        <div class="col-title">Các câu cần sắp xếp (A → H)</div>
       </div>
     </div>
 
     <div class="result-box" id="result-box">
-      <h2>? Hoàn thành xu?t s?c 8/8!</h2>
+      <h2>✓ Hoàn thành xuất sắc 8/8!</h2>
       <div class="result-order" id="result-order"></div>
       <div class="story-paragraph" id="story-paragraph"></div>
     </div>
@@ -668,8 +668,8 @@
 
     function renderBoard() {
       const data = SETS[currentSetKey];
-      slotsCol.innerHTML = `<div class="col-title">Th? t? do?n van (Bu?c 1 ? 8)</div>`;
-      cardsCol.innerHTML = `<div class="col-title">Các câu c?n s?p x?p (A ? H)</div>`;
+      slotsCol.innerHTML = `<div class="col-title">Thứ tự đoạn văn (Bước 1 → 8)</div>`;
+      cardsCol.innerHTML = `<div class="col-title">Các câu cần sắp xếp (A → H)</div>`;
 
       // Render 8 slots
       for (let i = 0; i < 8; i++) {
@@ -681,16 +681,16 @@
         if (selectedSlot === i && !matchedLetter) slot.classList.add("selected");
 
         slot.innerHTML = `
-          <div class="step-num">Bu?c ${i + 1}</div>
+          <div class="step-num">Bước ${i + 1}</div>
           <div class="card-body">
             ${
               matchedLetter
                 ? `<strong>${matchedLetter}.</strong> ${data.sentences[matchedLetter]}`
-                : `<span class="placeholder">Kéo câu th? vào dây ho?c n?i dây...</span>`
+                : `<span class="placeholder">Kéo câu thả vào đây hoặc nối dây...</span>`
             }
           </div>
-          <div class="status-icon ${matchedLetter ? "show ok" : ""}">${matchedLetter ? "?" : ""}</div>
-          <div class="dot" data-dot-type="slot" data-dot-key="${i}" title="Kéo d? n?i"></div>
+          <div class="status-icon ${matchedLetter ? "show ok" : ""}">${matchedLetter ? "✓" : ""}</div>
+          <div class="dot" data-dot-type="slot" data-dot-key="${i}" title="Kéo để nối"></div>
         `;
 
         // Click selection
@@ -736,10 +736,10 @@
         if (selectedCard === letter && !used) card.classList.add("selected");
 
         card.innerHTML = `
-          <div class="dot" data-dot-type="card" data-dot-key="${letter}" title="Kéo d? n?i"></div>
+          <div class="dot" data-dot-type="card" data-dot-key="${letter}" title="Kéo để nối"></div>
           <div class="letter-tag">${letter}</div>
           <div class="card-body">${data.sentences[letter]}</div>
-          <div class="status-icon ${used ? "show ok" : ""}">${used ? "?" : ""}</div>
+          <div class="status-icon ${used ? "show ok" : ""}">${used ? "✓" : ""}</div>
         `;
 
         // Click selection
@@ -794,13 +794,13 @@
         solved[slotIndex] = letter;
         tempWrongWire = null;
         clearTimeout(wrongTimer);
-        showToast(`? Chính xác! Bu?c ${slotIndex + 1} là câu ${letter}`, "ok");
+        showToast(`✓ Chính xác! Bước ${slotIndex + 1} là câu ${letter}`, "ok");
         renderBoard();
         checkComplete();
       } else {
         wrongCount++;
         updateStats();
-        showToast(`? Chua dúng! Câu ${letter} không ph?i Bu?c ${slotIndex + 1}`, "err");
+        showToast(`✗ Chưa đúng! Câu ${letter} không phải Bước ${slotIndex + 1}`, "err");
 
         const slotEl = slotsCol.querySelector(`[data-slot="${slotIndex}"]`);
         const cardEl = cardsCol.querySelector(`[data-card="${letter}"]`);
@@ -810,9 +810,9 @@
           cardEl.classList.add("wrong");
           const sIcon = slotEl.querySelector(".status-icon");
           const cIcon = cardEl.querySelector(".status-icon");
-          sIcon.textContent = "?";
+          sIcon.textContent = "✗";
           sIcon.className = "status-icon show err";
-          cIcon.textContent = "?";
+          cIcon.textContent = "✗";
           cIcon.className = "status-icon show err";
 
           tempWrongWire = { slotIndex, letter };
@@ -847,7 +847,7 @@
     function checkComplete() {
       if (Object.keys(solved).length === 8) {
         const data = SETS[currentSetKey];
-        resultOrder.textContent = "Th? t? chu?n: " + data.answer.join(" ? ");
+        resultOrder.textContent = "Thứ tự chuẩn: " + data.answer.join(" → ");
         storyParagraph.textContent = data.answer.map(l => data.sentences[l]).join(" ");
         resultBox.classList.add("show");
       }
@@ -996,7 +996,7 @@
       });
       renderBoard();
       checkComplete();
-      showToast("Ðã hi?n th? toàn b? dáp án!", "ok");
+      showToast("Đã hiển thị toàn bộ đáp án!", "ok");
     });
 
     // Init
